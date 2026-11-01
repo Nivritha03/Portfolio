@@ -15,6 +15,7 @@ import {
   Check,
   ArrowRight,
 } from "lucide-react";
+import { openEmailDraft } from "@/utils/email";
 
 interface CommandItem {
   id: string;
@@ -98,13 +99,24 @@ export function CommandBar() {
       action: () => handleNavigate("#terminal"),
     },
     {
+      id: "action-send-email",
+      title: "Send Email (Open Mail Draft)",
+      category: "Actions",
+      icon: <Mail className="w-4 h-4 text-[#FFD700]" />,
+      action: () => {
+        openEmailDraft();
+        setIsOpen(false);
+      },
+      shortcut: "Draft",
+    },
+    {
       id: "action-email",
       title: copied ? "Email Copied!" : "Copy Direct Email Address",
       category: "Actions",
       icon: copied ? (
         <Check className="w-4 h-4 text-emerald-400" />
       ) : (
-        <Mail className="w-4 h-4 text-amber-300" />
+        <Copy className="w-4 h-4 text-amber-300" />
       ),
       action: handleCopyEmail,
       shortcut: "Copy",

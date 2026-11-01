@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { openEmailDraft } from "@/utils/email";
 
 export function FloatingSocials() {
   return (
@@ -38,7 +39,11 @@ export function FloatingSocials() {
         </a>
         <a
           href="mailto:nivritha.pola@gmail.com"
-          className="text-gray-400 hover:text-[#FFD700] hover:-translate-y-1 hover:scale-110 transition-all duration-300 block"
+          onClick={(e) => {
+            e.preventDefault();
+            openEmailDraft();
+          }}
+          className="text-gray-400 hover:text-[#FFD700] hover:-translate-y-1 hover:scale-110 transition-all duration-300 block cursor-pointer"
           aria-label="Email"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="drop-shadow-[0_0_8px_rgba(255,215,0,0.3)]">

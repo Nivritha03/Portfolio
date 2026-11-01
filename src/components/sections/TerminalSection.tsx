@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
+import { openEmailDraft } from "@/utils/email";
 
 interface CommandLog {
   command: string;
@@ -60,49 +61,91 @@ export function TerminalSection() {
 
     let result: React.ReactNode;
 
-    if (trimmed.includes("skill") || trimmed.includes("--skills")) {
+    if (trimmed === "help" || trimmed === "nivritha --help" || trimmed === "--help" || trimmed === "ls") {
+      result = (
+        <div className="text-gray-300 space-y-1">
+          <p className="text-[#FFD700]">Welcome to NivOS v3.5 AI Command Interface.</p>
+          <p>Available commands:</p>
+          <p className="pl-4 font-mono text-xs text-gray-400">
+            <span className="text-[#F59E0B]">skills</span> (or --skills) : Display technical capabilities breakdown
+          </p>
+          <p className="pl-4 font-mono text-xs text-gray-400">
+            <span className="text-[#F59E0B]">projects</span> (or --projects) : List featured AI & Full-Stack projects
+          </p>
+          <p className="pl-4 font-mono text-xs text-gray-400">
+            <span className="text-[#F59E0B]">patent</span> (or --patent) : View AI Virtual Professor patent details
+          </p>
+          <p className="pl-4 font-mono text-xs text-gray-400">
+            <span className="text-[#F59E0B]">contact</span> (or --contact) : Output direct contact channels
+          </p>
+          <p className="pl-4 font-mono text-xs text-gray-400">
+            <span className="text-[#F59E0B]">about</span> : Background and educational credentials
+          </p>
+          <p className="pl-4 font-mono text-xs text-gray-400">
+            <span className="text-[#F59E0B]">clear</span> : Reset terminal log
+          </p>
+        </div>
+      );
+    } else if (trimmed === "skills" || trimmed.includes("skill") || trimmed.includes("--skills")) {
       result = (
         <div className="text-gray-300 space-y-1">
           <p className="text-emerald-400 font-bold">CORE ARSENAL INDEX:</p>
           <p>⚡ Languages: Python, Java, C++, JavaScript, TypeScript, R</p>
-          <p>⚡ AI / ML: LLMs, RAG, Autonomous AI Agents, Deep Learning, OpenCV, PyTorch</p>
-          <p>⚡ Full Stack: Java Spring Boot, React.js, Node.js, MongoDB, Express, PostgreSQL</p>
+          <p>⚡ AI / ML: LLMs, RAG, Autonomous AI Agents, Deep Learning, OpenCV, PyTorch, TensorFlow</p>
+          <p>⚡ Full Stack: Java Spring Boot, React.js, Node.js, Next.js, MongoDB, Express, PostgreSQL</p>
           <p>⚡ Cloud & Infra: AWS, Docker, Vercel, CI/CD Pipelines</p>
         </div>
       );
-    } else if (trimmed.includes("patent") || trimmed.includes("--patent")) {
+    } else if (trimmed === "patent" || trimmed.includes("patent") || trimmed.includes("--patent")) {
       result = (
         <div className="text-gray-300 space-y-1">
-          <p className="text-[#FFD700] font-bold">PATENT DOCUMENTATION [GRANTED]:</p>
+          <p className="text-[#FFD700] font-bold">PATENT DOCUMENTATION [FILED]:</p>
           <p className="text-white font-semibold">Title: AI Virtual Professor System</p>
           <p className="text-xs text-gray-400">
             Adaptive machine learning framework for personalized real-time teaching, automated feedback loops, and intelligent curriculum progression.
           </p>
         </div>
       );
-    } else if (trimmed.includes("project") || trimmed.includes("--projects")) {
+    } else if (trimmed === "projects" || trimmed.includes("project") || trimmed.includes("--projects")) {
       result = (
         <div className="text-gray-300 space-y-1">
           <p className="text-[#F59E0B] font-bold">FEATURED SYSTEM REPOSITORIES:</p>
-          <p>1. <span className="text-white font-semibold">ForgeSafeAI</span> - Multi-Agent Industrial Safety Intelligence</p>
-          <p>2. <span className="text-white font-semibold">SignWave</span> - Real-Time Sign Language Translation via Computer Vision</p>
-          <p>3. <span className="text-white font-semibold">AetherOps</span> - Autonomous Cloud Infrastructure Healing Agent</p>
-          <p>4. <span className="text-white font-semibold">StructAI</span> - Neural Architectural Blueprint Generator</p>
+          <p>1. <span className="text-white font-semibold">Sentinel</span> - Sub-5ms Fraud Intercept Engine (Java 17, Spring Boot, React 19)</p>
+          <p>2. <span className="text-white font-semibold">Collab-Sphere</span> - Low-Latency Real-Time Digital Whiteboard (WebSockets)</p>
+          <p>3. <span className="text-white font-semibold">Brain Tumor & Chest X-Ray AI</span> - Neural Diagnostic Imaging Pipelines</p>
+          <p>4. <span className="text-white font-semibold">AI Virtual Professor</span> - Multi-Agent Personalized Pedagogy Platform</p>
         </div>
       );
-    } else if (trimmed.includes("contact") || trimmed.includes("--contact")) {
+    } else if (trimmed === "contact" || trimmed.includes("contact") || trimmed.includes("--contact")) {
       result = (
         <div className="text-gray-300 space-y-1">
           <p className="text-cyan-400 font-bold">DIRECT COMMUNICATIONS:</p>
-          <p>Email: <a href="mailto:nivritha.pola@gmail.com" className="text-[#FFD700] underline">nivritha.pola@gmail.com</a></p>
+          <p>Email: <a 
+            href="mailto:nivritha.pola@gmail.com" 
+            onClick={(e) => {
+              e.preventDefault();
+              openEmailDraft();
+            }}
+            className="text-[#FFD700] underline cursor-pointer"
+          >nivritha.pola@gmail.com</a></p>
           <p>GitHub: <a href="https://github.com/Nivritha03" target="_blank" rel="noreferrer" className="text-[#FFD700] underline">github.com/Nivritha03</a></p>
           <p>LinkedIn: <a href="https://www.linkedin.com/in/nivritha-pola-b8b4b52a0" target="_blank" rel="noreferrer" className="text-[#FFD700] underline">linkedin.com/in/nivritha-pola-b8b4b52a0</a></p>
+        </div>
+      );
+    } else if (trimmed === "about") {
+      result = (
+        <div className="text-gray-300 space-y-1">
+          <p className="text-purple-400 font-bold">PROFILE SUMMARY:</p>
+          <p>Nivritha Polaboina - AI Systems Engineer & Full Stack Developer.</p>
+          <p>B.Tech in Computer Science & Engineering @ Anurag University (CGPA 8.67/10).</p>
+          <p>Higher Secondary @ Trividyaa Junior College (CGPA 9.48/10) • Secondary @ Amrita Vidyalayam (89%).</p>
+          <p>National Hackathon Winner (1st place of 300+ competitors) and published patent inventor.</p>
         </div>
       );
     } else {
       result = (
         <p className="text-red-400">
-          Command not recognized: <span className="font-mono text-white">&apos;{cmdStr}&apos;</span>. Type <span className="text-[#FFD700]">nivritha --help</span> for quick options.
+          Command not recognized: <span className="font-mono text-white">&apos;{cmdStr}&apos;</span>. Type <span className="text-[#FFD700]">help</span> for options.
         </p>
       );
     }

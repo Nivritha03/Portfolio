@@ -146,3 +146,13 @@
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
+
+/* Theme Variators: Dark & Light Only */
+html.theme-light {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+html.theme-light body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}

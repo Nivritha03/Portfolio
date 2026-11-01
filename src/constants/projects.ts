@@ -418,52 +418,6 @@ export const PROJECTS = [
     }
   },
   {
-    "id": "actnow",
-    "title": "ActNow",
-    "subtitle": "Civic Governance & Citizen Initiative Platform",
-    "techStack": [
-      "TypeScript",
-      "Next.js",
-      "Tailwind CSS",
-      "REST APIs",
-      "Government Data Integrations"
-    ],
-    "features": [
-      "Comprehensive digital hub connecting citizens with Indian public policy and welfare schemes.",
-      "Real-time eligibility checking, multi-criteria filtering, and state-wise program exploration.",
-      "Responsive, accessible UI with multi-language readiness for nationwide civic engagement."
-    ],
-    "github": "https://github.com/Nivritha03/ActNow-",
-    "liveDemo": "#",
-    "color": "#F97316",
-    "category": "Full-Stack",
-    "status": "Production Ready",
-    "complexity": 88,
-    "featured": false,
-    "detailedContent": {
-      "challenges": [
-        "Structuring disparate government initiative datasets into a unified schema.",
-        "Building an accessible and high-performance search experience for users on low-bandwidth connections.",
-        "Simplifying bureaucratic criteria into clear, step-by-step qualification guides."
-      ],
-      "solution": "Engineered an intuitive civic portal with Next.js and Tailwind CSS featuring optimized search indices and client-side caching. The platform categorizes educational grants, agricultural subsidies, and healthcare initiatives with clear eligibility checklists.",
-      "metrics": [
-        {
-          "label": "Schemes Indexed",
-          "value": "250+"
-        },
-        {
-          "label": "Search Latency",
-          "value": "< 100ms"
-        },
-        {
-          "label": "Accessibility Score",
-          "value": "98/100"
-        }
-      ]
-    }
-  },
-  {
     "id": "breast-tumor-classifier",
     "title": "Breast Tumor Classifier",
     "subtitle": "Medical Imaging Diagnostic Classifier",

@@ -87,10 +87,8 @@ export function Achievements() {
             const cardTilt = tilt && tilt.id === ach.id ? tilt : { x: 0, y: 0 };
             
             // Determine sizing for bento layout
-            // Card 1: 1st Place Winner - col-span-2 on md+
-            // Card 2: 2nd Place Ideathon - col-span-1
-            // Card 3, 4, 5: col-span-1
-            const colSpanClass = ach.id === 1 ? "md:col-span-2" : "md:col-span-1";
+            // Card 1 (Patent) and Card 2 (National Winner) feature prominently
+            const colSpanClass = ach.id === 1 || ach.id === 2 ? "md:col-span-1 lg:col-span-2" : "md:col-span-1 lg:col-span-1";
 
             return (
               <motion.div

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { FEATURED_TECH_STACK, SKILLS } from "@/constants/skills";
+import { InteractiveSkillConstellation } from "@/components/ui/InteractiveSkillConstellation";
 
 export function Skills() {
   return (
@@ -44,24 +45,35 @@ export function Skills() {
           </motion.div>
         </div>
 
+        {/* Interactive Neural Constellation Graph */}
+        <div className="mb-20">
+          <InteractiveSkillConstellation />
+        </div>
+
         {/* True Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[250px]">
           
-          {/* Main AI Tile - Spans 2x2 on desktop, auto-height on mobile */}
+          {/* Main AI & Agents Tile - Spans 2x2 on desktop */}
           <motion.div 
-            className="col-span-1 md:col-span-2 lg:col-span-2 md:row-span-2 relative p-6 md:p-8 rounded-3xl border border-white/10 bg-[#111111] hover:border-[#FFD700]/50 transition-all duration-500 overflow-hidden group"
+            className="col-span-1 md:col-span-2 lg:col-span-2 md:row-span-2 relative p-6 md:p-8 rounded-3xl border border-white/10 bg-[#111111] hover:border-[#FFD700]/50 transition-all duration-500 overflow-hidden group flex flex-col justify-between"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
             <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-gradient-to-bl from-[#FFD700]/20 to-transparent rounded-full blur-3xl group-hover:scale-110 transition-transform duration-700" />
             
-            <h3 className="relative z-10 text-3xl font-bold text-white mb-2 font-space">AI & Machine Learning</h3>
-            <p className="text-gray-400 mb-8 max-w-sm">Architecting autonomous agents and deploying scalable ML models.</p>
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FFD700] animate-pulse" />
+                <span className="text-xs font-mono uppercase tracking-widest text-amber-400">Core Specialty</span>
+              </div>
+              <h3 className="relative z-10 text-3xl font-bold text-white mb-2 font-space">AI, Multi-Agent & LLMs</h3>
+              <p className="text-gray-400 mb-6 max-w-sm text-sm">Autonomous agents, Gemini multimodal APIs, RAG, and fine-tuned predictive pipelines.</p>
+            </div>
             
-            <div className="relative z-10 flex flex-wrap gap-3">
-              {SKILLS.find(s => s.category.includes("AI"))?.items.map((item, i) => (
-                <span key={i} className="px-4 py-2 bg-black/50 border border-white/10 rounded-lg text-sm text-[#FFD700] backdrop-blur-md">
+            <div className="relative z-10 flex flex-wrap gap-2.5">
+              {SKILLS.find(s => s.category.includes("AI, GenAI"))?.items.map((item, i) => (
+                <span key={i} className="px-3 py-1.5 bg-black/60 border border-white/10 rounded-lg text-xs md:text-sm text-[#FFD700] backdrop-blur-md hover:border-[#FFD700]/40 transition-colors">
                   {item}
                 </span>
               ))}
@@ -96,89 +108,72 @@ export function Skills() {
             transition={{ delay: 0.1 }}
           >
             <h3 className="text-xl font-bold text-white mb-4 font-space flex items-center gap-2">
-              <span className="text-[#F59E0B]">&lt;/&gt;</span> Languages
+              <span className="text-[#F59E0B]">&lt;/&gt;</span> Programming Languages
             </h3>
             <div className="flex flex-wrap gap-2">
               {SKILLS.find(s => s.category === "Languages")?.items.map((item, i) => (
-                <span key={i} className="px-3 py-1.5 bg-white/5 rounded-md text-sm text-gray-300 font-mono border border-transparent group-hover:border-white/10 transition-colors">
+                <span key={i} className="px-3 py-1.5 bg-white/5 rounded-md text-xs font-mono text-gray-200 border border-white/5 group-hover:border-white/20 transition-colors">
                   {item}
                 </span>
               ))}
             </div>
           </motion.div>
 
-          {/* Java Full Stack Tile */}
+          {/* Machine Learning & Deep Learning Tile */}
           <motion.div 
-            className="col-span-1 md:col-span-2 lg:col-span-1 row-span-1 relative p-8 rounded-3xl border border-white/10 bg-[#111111] hover:border-[#FFD700]/30 transition-all duration-500 overflow-hidden group"
+            className="col-span-1 md:col-span-2 lg:col-span-1 row-span-1 relative p-8 rounded-3xl border border-white/10 bg-[#111111] hover:border-[#FFD700]/30 transition-all duration-500 overflow-hidden group flex flex-col justify-between"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <div className="absolute top-4 right-4 w-12 h-12 rounded-full border border-dashed border-[#FFD700]/30 animate-[spin_10s_linear_infinite]" />
-            <h3 className="text-xl font-bold text-white mb-4 font-space">Java Full Stack</h3>
-            <div className="flex flex-col gap-2">
-              {SKILLS.find(s => s.category === "Java Full Stack")?.items.slice(0, 4).map((item, i) => (
-                <div key={i} className="w-full h-8 flex items-center">
-                  <div className="w-full bg-white/5 rounded-full h-2 overflow-hidden">
-                    <motion.div 
-                      className="bg-gradient-to-r from-gray-500 to-[#FFD700]"
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${90 - (i * 8)}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, delay: 0.5 + (i * 0.1) }}
-                    />
-                  </div>
-                  <span className="ml-3 text-xs text-gray-400 font-mono w-24 whitespace-nowrap">{item}</span>
-                </div>
+            <h3 className="text-xl font-bold text-white mb-2 font-space">ML & Deep Learning</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {SKILLS.find(s => s.category.includes("Machine Learning"))?.items.slice(0, 7).map((item, i) => (
+                <span key={i} className="px-2.5 py-1 bg-white/5 rounded text-[11px] font-mono text-amber-300 border border-white/5">
+                  {item}
+                </span>
               ))}
             </div>
           </motion.div>
 
-          {/* MERN Stack Tile */}
+          {/* Full Stack & Distributed Systems Tile */}
           <motion.div 
-            className="col-span-1 md:col-span-1 lg:col-span-1 row-span-1 relative p-8 rounded-3xl border border-white/10 bg-[#111111] hover:border-[#F59E0B]/30 transition-all duration-500 overflow-hidden group flex flex-col justify-end"
+            className="col-span-1 md:col-span-1 lg:col-span-1 row-span-1 relative p-8 rounded-3xl border border-white/10 bg-[#111111] hover:border-[#F59E0B]/30 transition-all duration-500 overflow-hidden group flex flex-col justify-between"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==')]" />
-            <h3 className="text-xl font-bold text-white mb-2 font-space relative z-10">MERN Stack</h3>
-            <p className="text-xs text-[#F59E0B] font-mono mb-4 relative z-10">Web Ecosystem</p>
-            <div className="flex flex-wrap gap-2 relative z-10">
-              {SKILLS.find(s => s.category === "MERN Stack")?.items.slice(0, 4).map((item, i) => (
-                <span key={i} className="px-2 py-1 bg-white/10 rounded text-xs text-white backdrop-blur-sm border border-white/5">
+            <h3 className="text-xl font-bold text-white mb-2 font-space">Full Stack Systems</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {SKILLS.find(s => s.category.includes("Full Stack"))?.items.slice(0, 7).map((item, i) => (
+                <span key={i} className="px-2.5 py-1 bg-white/5 rounded text-[11px] font-mono text-cyan-300 border border-white/5">
                   {item}
                 </span>
               ))}
-              <span className="px-2 py-1 bg-transparent rounded text-xs text-gray-500 font-bold tracking-widest">
-                ...
-              </span>
             </div>
           </motion.div>
 
-          {/* Cloud & DevOps Tile */}
+          {/* Cloud, DevOps & Automation Tile */}
           <motion.div 
-            className="col-span-1 md:col-span-3 lg:col-span-2 row-span-1 relative p-8 rounded-3xl border border-white/10 bg-[#111111] hover:border-[#FFD700]/30 transition-all duration-500 overflow-hidden group"
+            className="col-span-1 md:col-span-3 lg:col-span-2 row-span-1 relative p-8 rounded-3xl border border-white/10 bg-[#111111] hover:border-[#FFD700]/30 transition-all duration-500 overflow-hidden group flex flex-col justify-center"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4 }}
           >
-            <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-[#FFD700]/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700 pointer-events-none" />
-            <h3 className="text-xl font-bold text-white mb-2 font-space">Cloud & DevOps</h3>
-            <p className="text-sm text-gray-400 mb-4">Scalable Infrastructure & CI/CD</p>
+            <h3 className="text-xl font-bold text-white mb-3 font-space">Cloud, DevOps & Automation</h3>
             <div className="flex flex-wrap gap-2">
-              {SKILLS.find(s => s.category === "Cloud & DevOps")?.items.map((item, i) => (
-                <span key={i} className="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-sm text-[#F59E0B] font-mono group-hover:border-[#F59E0B]/30 transition-colors">
+              {SKILLS.find(s => s.category.includes("Cloud, DevOps"))?.items.map((item, i) => (
+                <span key={i} className="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-[#F59E0B] font-mono group-hover:border-[#F59E0B]/30 transition-colors">
                   {item}
                 </span>
               ))}
             </div>
           </motion.div>
 
-          {/* Data Science Tile */}
+          {/* Data Engineering & Databases Tile */}
           <motion.div 
             className="col-span-1 md:col-span-3 lg:col-span-2 row-span-1 relative p-8 rounded-3xl border border-white/10 bg-gradient-to-tr from-black to-[#111111] hover:border-white/30 transition-all duration-500 overflow-hidden group flex flex-col justify-center"
             initial={{ opacity: 0, y: 30 }}
@@ -186,10 +181,10 @@ export function Skills() {
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
           >
-            <h3 className="text-xl font-bold text-white mb-4 font-space">Data Science & Analytics</h3>
+            <h3 className="text-xl font-bold text-white mb-3 font-space">Data Engineering & Analytics</h3>
             <div className="flex flex-wrap gap-2">
-              {SKILLS.find(s => s.category === "Data Science")?.items.map((item, i) => (
-                <span key={i} className="px-3 py-1 bg-white/10 rounded-full text-xs text-gray-300 font-bold border border-transparent group-hover:border-white/20 transition-colors">
+              {SKILLS.find(s => s.category.includes("Data Engineering"))?.items.map((item, i) => (
+                <span key={i} className="px-3 py-1 bg-white/10 rounded-full text-xs text-gray-200 font-mono border border-white/5 group-hover:border-white/20 transition-colors">
                   {item}
                 </span>
               ))}

@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import { openEmailDraft } from "@/utils/email";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -32,11 +33,15 @@ export function Navbar() {
     { name: "Overview", href: "#hero" },
     { name: "Arsenal", href: "#skills" },
     { name: "Projects", href: "#projects" },
-    { name: "All Projects", href: "/projects" },
+    { name: "Playground", href: "#playground" },
+    { name: "Journey", href: "#journey" },
     { name: "Patents", href: "#patents" },
-    { name: "Achievements", href: "#achievements" },
-    { name: "Terminal", href: "#terminal" },
+    { name: "Accolades", href: "#achievements" },
     { name: "Experience", href: "#experience" },
+    { name: "Activity", href: "#github-activity" },
+    { name: "Telemetry", href: "#live-telemetry" },
+    { name: "Terminal", href: "#terminal" },
+    { name: "Resume", href: "#resume" },
   ];
 
   const handleNavClick = (href: string) => {
@@ -80,7 +85,7 @@ export function Navbar() {
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/5">
+          <nav className="hidden lg:flex items-center gap-0.5 bg-white/5 p-1 rounded-full border border-white/5 max-w-[62vw] overflow-x-auto no-scrollbar">
             {navItems.map((item) => (
               <a
                 key={item.name}
@@ -89,7 +94,7 @@ export function Navbar() {
                   e.preventDefault();
                   handleNavClick(item.href);
                 }}
-                className="px-4 py-1.5 rounded-full text-xs font-mono text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200"
+                className="px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] font-mono text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 whitespace-nowrap"
               >
                 {item.name}
               </a>
@@ -106,7 +111,15 @@ export function Navbar() {
               <a href="https://www.linkedin.com/in/nivritha-pola-b8b4b52a0" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#FFD700] transition-colors p-1" aria-label="LinkedIn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               </a>
-              <a href="mailto:nivritha.pola@gmail.com" className="text-gray-400 hover:text-[#FFD700] transition-colors p-1" aria-label="Email">
+              <a 
+                href="mailto:nivritha.pola@gmail.com" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  openEmailDraft();
+                }}
+                className="text-gray-400 hover:text-[#FFD700] transition-colors p-1 cursor-pointer" 
+                aria-label="Email"
+              >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
               </a>
             </div>
@@ -134,7 +147,7 @@ export function Navbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
+              className="lg:hidden p-2 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
               aria-label="Toggle Navigation Menu"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -158,7 +171,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed top-24 left-4 right-4 z-40 p-6 rounded-3xl bg-black/90 backdrop-blur-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.9)] md:hidden flex flex-col gap-3"
+            className="fixed top-24 left-4 right-4 z-40 p-6 rounded-3xl bg-black/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.95)] lg:hidden flex flex-col gap-2 max-h-[80vh] overflow-y-auto"
           >
             <div className="flex justify-between items-center mb-2 pb-3 border-b border-white/10">
               <span className="text-xs font-mono text-[#FFD700] uppercase tracking-wider">Navigation Menu</span>
@@ -186,7 +199,16 @@ export function Navbar() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                 <span>LinkedIn</span>
               </a>
-              <a href="mailto:nivritha.pola@gmail.com" className="text-gray-400 hover:text-[#FFD700] transition-colors p-2 flex items-center gap-2 font-mono text-xs" aria-label="Email">
+              <a 
+                href="mailto:nivritha.pola@gmail.com" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  openEmailDraft();
+                  setMobileMenuOpen(false);
+                }}
+                className="text-gray-400 hover:text-[#FFD700] transition-colors p-2 flex items-center gap-2 font-mono text-xs cursor-pointer" 
+                aria-label="Email"
+              >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
                 <span>Email</span>
               </a>

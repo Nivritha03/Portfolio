@@ -16,6 +16,20 @@ export interface Achievement {
 export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 1,
+    title: "Patent Filed – AI Virtual Professor",
+    subtitle: "Indian Patent Office",
+    role: "Inventor",
+    description: "AI-powered adaptive teaching and personalized learning system leveraging multi-agent neural feedback loops to synthesize personalized real-time instruction.",
+    stat: "1",
+    statLabel: "Published Patent",
+    badge: "Patent Filed",
+    icon: "brain",
+    gradient: "from-[#FFD700] via-[#F59E0B] to-[#D97706]",
+    glowColor: "rgba(255, 215, 0, 0.2)",
+    badgeColor: "text-[#FFD700] border-[#FFD700]/30 bg-[#FFD700]/10"
+  },
+  {
+    id: 2,
     title: "National-Level Hackathon Winner",
     subtitle: "1st Place among 300+ participants",
     role: "Winner",
@@ -29,7 +43,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     badgeColor: "text-[#FFD700] border-[#FFD700]/30 bg-[#FFD700]/10"
   },
   {
-    id: 2,
+    id: 3,
     title: "Ideathon Runner-Up",
     subtitle: "2nd Place for scaling solutions",
     role: "Runner-Up",
@@ -43,7 +57,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     badgeColor: "text-gray-300 border-gray-500/30 bg-gray-500/10"
   },
   {
-    id: 3,
+    id: 4,
     title: "Hackathon Finalist",
     subtitle: "Microsoft x Reskill & Adobe India",
     role: "Finalist",
@@ -57,7 +71,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     badgeColor: "text-[#D8B4FE] border-[#A78BFA]/30 bg-[#A78BFA]/10"
   },
   {
-    id: 4,
+    id: 5,
     title: "OpenAI Academy x NxtWave",
     subtitle: "State-Level Buildathon Selection",
     role: "Selected Member",
@@ -65,24 +79,66 @@ export const ACHIEVEMENTS: Achievement[] = [
     stat: "State",
     statLabel: "Level Selection",
     badge: "OpenAI Scholar",
-    icon: "brain",
+    icon: "sparkles",
     gradient: "from-[#10B981] via-[#059669] to-[#047857]",
     glowColor: "rgba(16, 185, 129, 0.15)",
     badgeColor: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10"
   },
   {
-    id: 5,
+    id: 6,
     title: "Graphs Camp Selection",
     subtitle: "Codeforces Master Selection Camp",
     role: "Selected Applicant",
     description: "Selected from a massive pool of 80,000+ applicants in a highly competitive process led by Codeforces Master for advanced algorithms.",
-    stat: "80k+",
-    statLabel: "Applicant Pool",
+    stat: "Top 0.01%",
+    statLabel: "80k+ Applicants",
     badge: "Top Tier Camp",
     icon: "code",
     gradient: "from-[#EF4444] via-[#DC2626] to-[#B91C1C]",
     glowColor: "rgba(239, 68, 68, 0.15)",
     badgeColor: "text-red-400 border-red-500/30 bg-red-500/10"
+  },
+  {
+    id: 7,
+    title: "Vice President (Public Relations) – MALAI",
+    subtitle: "Machine Learning & AI Student Body",
+    role: "VP of PR",
+    description: "Led publicity and outreach for 6+ technical events, including hackathons, workshops, and tech talks, scaling active participation to 200+ students.",
+    stat: "200+",
+    statLabel: "Students Reached",
+    badge: "Executive Leadership",
+    icon: "shield",
+    gradient: "from-[#3B82F6] via-[#1D4ED8] to-[#1E40AF]",
+    glowColor: "rgba(59, 130, 246, 0.15)",
+    badgeColor: "text-blue-400 border-blue-500/30 bg-blue-500/10"
+  },
+  {
+    id: 8,
+    title: "ACM Student Chapter – Tech Team",
+    subtitle: "Anurag University Chapter",
+    role: "Technical Member",
+    description: "Active technical member helping organize coding sessions, developer panel discussions, and competitive programming workshops.",
+    stat: "Active",
+    statLabel: "Technical Core",
+    badge: "ACM Chapter",
+    icon: "code",
+    gradient: "from-[#6366F1] via-[#4F46E5] to-[#4338CA]",
+    glowColor: "rgba(99, 102, 241, 0.15)",
+    badgeColor: "text-indigo-400 border-indigo-500/30 bg-indigo-500/10"
+  },
+  {
+    id: 9,
+    title: "NPTEL – Machine Learning",
+    subtitle: "IIT / NPTEL National Certification",
+    role: "Certified",
+    description: "Completed rigorous Machine Learning curriculum covering supervised learning, classification, neural networks, and model diagnostics.",
+    stat: "53%",
+    statLabel: "Certified Score",
+    badge: "NPTEL Certified",
+    icon: "award",
+    gradient: "from-[#06B6D4] via-[#0891B2] to-[#0E7490]",
+    glowColor: "rgba(6, 182, 212, 0.15)",
+    badgeColor: "text-cyan-400 border-cyan-500/30 bg-cyan-500/10"
   }
 ];
 

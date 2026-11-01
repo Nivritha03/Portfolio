@@ -11,6 +11,7 @@ import { slideUp } from "@/animations/slide";
 import * as THREE from "three";
 import Image from "next/image";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { openEmailDraft } from "@/utils/email";
 
 function StarBackground(props: React.ComponentPropsWithoutRef<typeof Points>) {
   const ref = useRef<THREE.Points>(null!);
@@ -41,12 +42,13 @@ function StarBackground(props: React.ComponentPropsWithoutRef<typeof Points>) {
 
 export function Hero() {
   const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 1000], [0, 200]);
-  const y2 = useTransform(scrollY, [0, 1000], [0, -150]);
-  const opacity = useTransform(scrollY, [0, 1000], [1, 0]);
+  // Keep elements comfortably in viewport without pushing down into screen edge
+  const y1 = useTransform(scrollY, [0, 600], [0, -40]);
+  const y2 = useTransform(scrollY, [0, 600], [0, -60]);
+  const opacity = useTransform(scrollY, [0, 500], [1, 0.2]);
 
   return (
-    <section id="hero" className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-black">
+    <section id="hero" className="relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden bg-black">
       {/* 3D Particle Background */}
       <div className="absolute inset-0 z-0 opacity-40">
         <Canvas camera={{ position: [0, 0, 1] }}>
@@ -61,7 +63,7 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between px-6 lg:px-12 w-full max-w-7xl mx-auto pt-36 lg:pt-40 pb-16 gap-16">
+      <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between px-6 lg:px-12 w-full max-w-7xl mx-auto pt-28 lg:pt-32 pb-8 gap-12 my-auto">
         
         {/* Left Side: Typography */}
         <motion.div style={{ y: y1, opacity }} className="flex-1 flex flex-col items-start text-left z-20">
@@ -166,7 +168,11 @@ export function Hero() {
             <div className="flex flex-wrap gap-4 items-center w-full sm:w-auto">
               <a 
                 href="mailto:nivritha.pola@gmail.com" 
-                className="group flex items-center gap-2.5 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#FFD700] hover:border-[#FFD700]/40 hover:bg-[#FFD700]/10 transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(255,215,0,0.02)] font-mono text-xs"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openEmailDraft();
+                }}
+                className="group flex items-center gap-2.5 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#FFD700] hover:border-[#FFD700]/40 hover:bg-[#FFD700]/10 transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(255,215,0,0.02)] font-mono text-xs cursor-pointer"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:rotate-12 transition-transform">
                   <rect width="20" height="16" x="2" y="4" rx="2"/>
