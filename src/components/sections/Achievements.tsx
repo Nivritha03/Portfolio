@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Trophy, Award, Target, Brain, Code, Shield, Database, Sparkles, Activity } from "lucide-react";
+import { Trophy, Award, Target, Brain, Code, Shield, Database, Sparkles, Activity, ExternalLink } from "lucide-react";
 import { ACHIEVEMENTS, CERTIFICATIONS, Achievement } from "@/constants/achievements";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 
@@ -154,6 +154,17 @@ export function Achievements() {
                   <p className="text-gray-500 text-sm leading-relaxed">
                     {ach.description}
                   </p>
+                  {ach.link && (
+                    <a
+                      href={ach.link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#FFD700] hover:border-[#FFD700]/40 hover:bg-[#FFD700]/10 transition-all duration-300 hover:scale-105 active:scale-95 font-mono text-xs cursor-pointer"
+                    >
+                      <span>{ach.link.label}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
 
                 {/* Card Bottom / Stats Callout */}

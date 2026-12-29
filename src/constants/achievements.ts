@@ -11,6 +11,10 @@ export interface Achievement {
   gradient: string; // Gradient color theme for background glows & borders
   glowColor: string; // Shadow glow color
   badgeColor: string; // Text & border color for badges
+  link?: {
+    label: string;
+    url: string;
+  };
 }
 
 export const ACHIEVEMENTS: Achievement[] = [
@@ -26,7 +30,11 @@ export const ACHIEVEMENTS: Achievement[] = [
     icon: "brain",
     gradient: "from-[#FFD700] via-[#F59E0B] to-[#D97706]",
     glowColor: "rgba(255, 215, 0, 0.2)",
-    badgeColor: "text-[#FFD700] border-[#FFD700]/30 bg-[#FFD700]/10"
+    badgeColor: "text-[#FFD700] border-[#FFD700]/30 bg-[#FFD700]/10",
+    link: {
+      label: "View Official Patent Record",
+      url: "https://iprsearch.ipindia.gov.in/PatentSearch/PatentSearch/ViewApplicationStatus"
+    }
   },
   {
     id: 2,
