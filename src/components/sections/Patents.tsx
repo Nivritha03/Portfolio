@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
+import { PATENT } from "@/constants/patent";
 
 export function Patents() {
   return (
@@ -51,9 +53,36 @@ export function Patents() {
                 AI Virtual Professor
               </h3>
               
-              <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10">
+              <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed mb-8">
                 Invented an AI-powered adaptive virtual teaching and personalized learning system designed to fundamentally change how educational content is delivered.
               </p>
+
+              <dl className="max-w-2xl mx-auto mb-8 p-5 rounded-2xl bg-white/[0.03] border border-white/10 text-left font-mono text-xs md:text-sm space-y-2.5">
+                <div className="flex flex-col sm:flex-row sm:gap-2">
+                  <dt className="text-gray-500 shrink-0">Application Number:</dt>
+                  <dd className="text-[#FFD700] font-semibold">{PATENT.applicationNumber}</dd>
+                </div>
+                <div className="flex flex-col sm:flex-row sm:gap-2">
+                  <dt className="text-gray-500 shrink-0">Official Title:</dt>
+                  <dd className="text-gray-200">{PATENT.title}</dd>
+                </div>
+                <div className="flex flex-col sm:flex-row sm:gap-2">
+                  <dt className="text-gray-500 shrink-0">Publication Date:</dt>
+                  <dd className="text-gray-200">{PATENT.publicationDate}</dd>
+                </div>
+              </dl>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <a
+                  href={PATENT.searchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#FFD700] hover:border-[#FFD700]/40 hover:bg-[#FFD700]/10 transition-all duration-300 hover:scale-105 active:scale-95 font-mono text-xs cursor-pointer"
+                >
+                  <span>{PATENT.searchLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
               
               <div className="inline-flex gap-2">
                 <span className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-300 font-mono">Generative AI</span>

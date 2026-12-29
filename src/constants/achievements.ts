@@ -1,3 +1,5 @@
+import { PATENT } from "@/constants/patent";
+
 export interface Achievement {
   id: number;
   title: string;
@@ -11,6 +13,10 @@ export interface Achievement {
   gradient: string; // Gradient color theme for background glows & borders
   glowColor: string; // Shadow glow color
   badgeColor: string; // Text & border color for badges
+  metadata?: {
+    label: string;
+    value: string;
+  }[];
   link?: {
     label: string;
     url: string;
@@ -21,7 +27,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 1,
     title: "Patent Filed – AI Virtual Professor",
-    subtitle: "Indian Patent Office",
+    subtitle: PATENT.office,
     role: "Inventor",
     description: "AI-powered adaptive teaching and personalized learning system leveraging multi-agent neural feedback loops to synthesize personalized real-time instruction.",
     stat: "1",
@@ -31,9 +37,14 @@ export const ACHIEVEMENTS: Achievement[] = [
     gradient: "from-[#FFD700] via-[#F59E0B] to-[#D97706]",
     glowColor: "rgba(255, 215, 0, 0.2)",
     badgeColor: "text-[#FFD700] border-[#FFD700]/30 bg-[#FFD700]/10",
+    metadata: [
+      { label: "Application Number", value: PATENT.applicationNumber },
+      { label: "Official Title", value: PATENT.title },
+      { label: "Publication Date", value: PATENT.publicationDate }
+    ],
     link: {
-      label: "View Official Patent Record",
-      url: "https://iprsearch.ipindia.gov.in/PatentSearch/PatentSearch/ViewApplicationStatus"
+      label: PATENT.searchLabel,
+      url: PATENT.searchUrl
     }
   },
   {

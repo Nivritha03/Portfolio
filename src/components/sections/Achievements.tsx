@@ -154,6 +154,16 @@ export function Achievements() {
                   <p className="text-gray-500 text-sm leading-relaxed">
                     {ach.description}
                   </p>
+                  {ach.metadata && (
+                    <dl className="mt-4 space-y-1.5 rounded-xl bg-white/[0.03] border border-white/10 p-4 font-mono text-xs">
+                      {ach.metadata.map((item) => (
+                        <div key={item.label} className="flex flex-col sm:flex-row sm:gap-2">
+                          <dt className="text-gray-500 shrink-0">{item.label}:</dt>
+                          <dd className="text-gray-200">{item.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
                   {ach.link && (
                     <a
                       href={ach.link.url}

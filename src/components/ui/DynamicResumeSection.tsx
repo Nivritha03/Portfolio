@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Download, FileText, ExternalLink, Check, Briefcase, GraduationCap, Award, Lightbulb, Code2 } from "lucide-react";
 import { usePortfolioTheme } from "@/context/ThemeContext";
 import { openEmailDraft } from "@/utils/email";
+import { PATENT } from "@/constants/patent";
 
 export function DynamicResumeSection() {
   const [activeTab, setActiveTab] = useState<"summary" | "education" | "experience" | "achievements" | "patents">("summary");
@@ -319,7 +320,7 @@ export function DynamicResumeSection() {
                     <span className="px-3 py-1 rounded-full bg-[#FFD700]/20 text-[#FFD700] border border-[#FFD700]/40 text-xs font-mono font-bold">
                       PATENT FILED
                     </span>
-                    <span className="text-xs font-mono text-gray-400">Indian Patent Office</span>
+                    <span className="text-xs font-mono text-gray-400">{PATENT.office}</span>
                   </div>
                   <h4 className="text-xl font-bold text-white font-space mt-2">
                     AI Virtual Professor: Adaptive Teaching & Personalized Learning System
@@ -327,6 +328,29 @@ export function DynamicResumeSection() {
                   <p className="text-xs text-gray-300 mt-3 leading-relaxed">
                     AI-powered adaptive teaching and personalized learning system engineered to dynamically analyze student comprehension bottlenecks and synthesize real-time personalized instructional curricula.
                   </p>
+                  <dl className="mt-4 space-y-1.5 rounded-xl bg-white/[0.03] border border-white/10 p-4 font-mono text-xs">
+                    <div className="flex flex-col sm:flex-row sm:gap-2">
+                      <dt className="text-gray-500 shrink-0">Application Number:</dt>
+                      <dd className="text-[#FFD700] font-semibold">{PATENT.applicationNumber}</dd>
+                    </div>
+                    <div className="flex flex-col sm:flex-row sm:gap-2">
+                      <dt className="text-gray-500 shrink-0">Official Title:</dt>
+                      <dd className="text-gray-200">{PATENT.title}</dd>
+                    </div>
+                    <div className="flex flex-col sm:flex-row sm:gap-2">
+                      <dt className="text-gray-500 shrink-0">Publication Date:</dt>
+                      <dd className="text-gray-200">{PATENT.publicationDate}</dd>
+                    </div>
+                  </dl>
+                  <a
+                    href={PATENT.searchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#FFD700] hover:border-[#FFD700]/40 hover:bg-[#FFD700]/10 transition-all duration-300 hover:scale-105 active:scale-95 font-mono text-xs cursor-pointer"
+                  >
+                    <span>{PATENT.searchLabel}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </motion.div>
             )}

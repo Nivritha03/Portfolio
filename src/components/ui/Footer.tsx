@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUp, Mail, Heart, Shield, Terminal, Sparkles, Code2, ExternalLink } from "lucide-react";
 import { usePortfolioTheme } from "@/context/ThemeContext";
 import { openEmailDraft } from "@/utils/email";
+import { PATENT } from "@/constants/patent";
 
 export function Footer() {
   const { accentHex } = usePortfolioTheme();
@@ -199,7 +200,20 @@ export function Footer() {
               </div>
               <div>
                 <span className="text-gray-500 block text-[10px]">PATENT INVENTOR</span>
-                <span className="text-amber-400">AI Virtual Professor</span>
+                <span className="text-amber-400 block">AI Virtual Professor</span>
+                <span className="text-gray-500 block text-[10px] mt-0.5">
+                  App No: {PATENT.applicationNumber} • {PATENT.publicationDate}
+                </span>
+                <a
+                  href={PATENT.searchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={PATENT.title}
+                  className="inline-flex items-center gap-1 text-[11px] text-gray-300 hover:text-[#FFD700] transition-colors mt-1"
+                >
+                  <span>{PATENT.searchLabel}</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
               </div>
               <div>
                 <span className="text-gray-500 block text-[10px]">LOCATION</span>

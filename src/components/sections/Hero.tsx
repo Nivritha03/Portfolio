@@ -12,6 +12,8 @@ import * as THREE from "three";
 import Image from "next/image";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { openEmailDraft } from "@/utils/email";
+import { ExternalLink } from "lucide-react";
+import { PATENT } from "@/constants/patent";
 
 function StarBackground(props: React.ComponentPropsWithoutRef<typeof Points>) {
   const ref = useRef<THREE.Points>(null!);
@@ -58,17 +60,17 @@ export function Hero() {
 
       {/* Aurora Glow */}
       <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-black to-black pointer-events-none">
-         <div className="absolute top-[10%] left-[10%] h-[600px] w-[600px] rounded-full bg-[#FFD700] opacity-[0.05] blur-[150px] mix-blend-screen animate-pulse" />
-         <div className="absolute bottom-[10%] right-[10%] h-[600px] w-[600px] rounded-full bg-[#F59E0B] opacity-[0.05] blur-[150px] mix-blend-screen animate-pulse" style={{ animationDelay: "2s" }} />
+        <div className="absolute top-[10%] left-[10%] h-[600px] w-[600px] rounded-full bg-[#FFD700] opacity-[0.05] blur-[150px] mix-blend-screen animate-pulse" />
+        <div className="absolute bottom-[10%] right-[10%] h-[600px] w-[600px] rounded-full bg-[#F59E0B] opacity-[0.05] blur-[150px] mix-blend-screen animate-pulse" style={{ animationDelay: "2s" }} />
       </div>
 
       {/* Content */}
       <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between px-6 lg:px-12 w-full max-w-7xl mx-auto pt-28 lg:pt-32 pb-8 gap-12 my-auto">
-        
+
         {/* Left Side: Typography */}
         <motion.div style={{ y: y1, opacity }} className="flex-1 flex flex-col items-start text-left z-20">
-          
-          <motion.div 
+
+          <motion.div
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8 shadow-[0_0_15px_rgba(255,215,0,0.1)]"
             variants={slideUp}
             initial="hidden"
@@ -79,7 +81,7 @@ export function Hero() {
           </motion.div>
 
           <div className="overflow-hidden mb-2 w-full">
-            <motion.h1 
+            <motion.h1
               className="text-4xl sm:text-6xl md:text-8xl lg:text-[7rem] font-bold tracking-tighter text-white font-space leading-[0.95] break-words"
               variants={heroTextReveal}
               initial="hidden"
@@ -89,7 +91,7 @@ export function Hero() {
             </motion.h1>
           </div>
           <div className="overflow-hidden mb-8 w-full">
-            <motion.h1 
+            <motion.h1
               className="text-4xl sm:text-6xl md:text-8xl lg:text-[7rem] font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#FFD700] via-[#F59E0B] to-white font-space leading-[0.95] break-words"
               variants={heroTextReveal}
               initial="hidden"
@@ -99,20 +101,20 @@ export function Hero() {
               POLABOINA.
             </motion.h1>
           </div>
-          
+
           <div className="overflow-hidden mb-10">
-            <motion.h2 
+            <motion.h2
               className="text-xl md:text-3xl text-gray-300 font-medium font-mono border-l-2 border-[#FFD700] pl-6"
               variants={heroTextReveal}
               initial="hidden"
               animate="visible"
               transition={{ delay: 0.2 }}
             >
-              AI Systems Engineer <br className="hidden md:block"/>& Full Stack Developer
+              AI Systems Engineer <br className="hidden md:block" />& Full Stack Developer
             </motion.h2>
           </div>
 
-          <motion.p 
+          <motion.p
             className="text-base md:text-lg text-gray-400 max-w-xl leading-relaxed mb-8"
             variants={slideUp}
             initial="hidden"
@@ -123,7 +125,7 @@ export function Hero() {
           </motion.p>
 
           {/* Live Metrics Grid */}
-          <motion.div 
+          <motion.div
             className="grid grid-cols-3 gap-4 mb-10 w-full max-w-lg p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md"
             variants={slideUp}
             initial="hidden"
@@ -136,7 +138,18 @@ export function Hero() {
             </div>
             <div className="border-l border-white/10 pl-4">
               <p className="text-2xl md:text-3xl font-bold font-space text-[#F59E0B]">1</p>
-              <p className="text-[11px] font-mono text-gray-400 uppercase tracking-wider">AI Patent</p>
+              <a
+                href={PATENT.searchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`${PATENT.searchLabel} — App No: ${PATENT.applicationNumber} | ${PATENT.title} | Published: ${PATENT.publicationDate}`}
+                aria-label={`${PATENT.searchLabel} (Application ${PATENT.applicationNumber})`}
+                className="inline-flex items-center gap-1 text-[11px] font-mono text-gray-400 hover:text-[#FFD700] uppercase tracking-wider transition-colors"
+              >
+                <span>AI Patent</span>
+                <ExternalLink className="w-2.5 h-2.5" />
+              </a>
+              <p className="text-[9px] font-mono text-gray-500 mt-0.5">#{PATENT.applicationNumber}</p>
             </div>
             <div className="border-l border-white/10 pl-4">
               <p className="text-2xl md:text-3xl font-bold font-space text-white">5+</p>
@@ -144,7 +157,7 @@ export function Hero() {
             </div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             className="flex flex-col sm:flex-row gap-6 items-center w-full sm:w-auto"
             variants={slideUp}
             initial="hidden"
@@ -166,8 +179,8 @@ export function Hero() {
 
             {/* Social Links */}
             <div className="flex flex-wrap gap-4 items-center w-full sm:w-auto">
-              <a 
-                href="mailto:nivritha.pola@gmail.com" 
+              <a
+                href="mailto:nivritha.pola@gmail.com"
                 onClick={(e) => {
                   e.preventDefault();
                   openEmailDraft();
@@ -175,15 +188,15 @@ export function Hero() {
                 className="group flex items-center gap-2.5 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#FFD700] hover:border-[#FFD700]/40 hover:bg-[#FFD700]/10 transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(255,215,0,0.02)] font-mono text-xs cursor-pointer"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:rotate-12 transition-transform">
-                  <rect width="20" height="16" x="2" y="4" rx="2"/>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
                 <span>Mail Me</span>
               </a>
-              <a 
-                href="https://github.com/Nivritha03" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="https://github.com/Nivritha03"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group flex items-center gap-2.5 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#FFD700] hover:border-[#FFD700]/40 hover:bg-[#FFD700]/10 transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(255,215,0,0.02)] font-mono text-xs"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:-translate-y-0.5 transition-transform">
@@ -192,10 +205,10 @@ export function Hero() {
                 </svg>
                 <span>GitHub</span>
               </a>
-              <a 
-                href="https://www.linkedin.com/in/nivritha-pola-b8b4b52a0" 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href="https://www.linkedin.com/in/nivritha-pola-b8b4b52a0"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group flex items-center gap-2.5 px-5 py-3 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#FFD700] hover:border-[#FFD700]/40 hover:bg-[#FFD700]/10 transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(255,215,0,0.02)] font-mono text-xs"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:scale-105 transition-transform">
@@ -211,7 +224,7 @@ export function Hero() {
 
         {/* Right Side: Glassmorphic ID Card */}
         <motion.div style={{ y: y2, opacity }} className="flex-1 w-full flex justify-center lg:justify-end relative z-10 mb-20 lg:mb-0">
-          <motion.div 
+          <motion.div
             className="relative w-full max-w-[320px] sm:w-[350px] aspect-[3/4] rounded-2xl border border-white/20 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-2xl shadow-[0_0_50px_rgba(255,215,0,0.15)] overflow-hidden group"
             initial={{ opacity: 0, rotateY: 30, x: 50 }}
             animate={{ opacity: 1, rotateY: 0, x: 0 }}
@@ -233,9 +246,9 @@ export function Hero() {
               <div className="flex justify-between items-start mb-6">
                 <div className="w-12 h-12 rounded-lg bg-[#FFD700]/20 flex items-center justify-center border border-[#FFD700]/50">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFD700" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2L2 7l10 5 10-5-10-5Z"/>
-                    <path d="m2 17 10 5 10-5"/>
-                    <path d="m2 12 10 5 10-5"/>
+                    <path d="M12 2L2 7l10 5 10-5-10-5Z" />
+                    <path d="m2 17 10 5 10-5" />
+                    <path d="m2 12 10 5 10-5" />
                   </svg>
                 </div>
                 <div className="text-right">
@@ -282,7 +295,7 @@ export function Hero() {
               <div>
                 <p className="text-sm text-gray-400 font-mono uppercase tracking-wider mb-1">Access Level</p>
                 <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                  <motion.div 
+                  <motion.div
                     className="h-full bg-gradient-to-r from-[#FFD700] to-[#F59E0B]"
                     initial={{ width: 0 }}
                     animate={{ width: "100%" }}
@@ -294,9 +307,9 @@ export function Hero() {
           </motion.div>
         </motion.div>
       </div>
-      
+
       {/* Scroll indicator */}
-      <motion.div 
+      <motion.div
         className="relative z-10 pb-8 flex flex-col items-center gap-2 text-[#FFD700]/50"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}

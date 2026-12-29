@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { openEmailDraft } from "@/utils/email";
+import { PATENT } from "@/constants/patent";
 
 interface CommandLog {
   command: string;
@@ -100,9 +101,21 @@ export function TerminalSection() {
       result = (
         <div className="text-gray-300 space-y-1">
           <p className="text-[#FFD700] font-bold">PATENT DOCUMENTATION [FILED]:</p>
-          <p className="text-white font-semibold">Title: AI Virtual Professor System</p>
+          <p className="text-white font-semibold">Title: {PATENT.title}</p>
+          <p className="text-xs text-gray-300">Application Number: <span className="text-[#FFD700]">{PATENT.applicationNumber}</span></p>
+          <p className="text-xs text-gray-300">Publication Date: {PATENT.publicationDate}</p>
           <p className="text-xs text-gray-400">
             Adaptive machine learning framework for personalized real-time teaching, automated feedback loops, and intelligent curriculum progression.
+          </p>
+          <p className="text-xs pt-1">
+            <a
+              href={PATENT.searchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FFD700] underline hover:text-amber-300 transition-colors"
+            >
+              {PATENT.searchLabel}
+            </a>
           </p>
         </div>
       );

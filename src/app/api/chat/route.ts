@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Groq from "groq-sdk";
+import { PATENT } from "@/constants/patent";
 
 // Compile comprehensive system prompt with all verified portfolio data
 const SYSTEM_PROMPT = `You are NivOS AI, the official intelligent portfolio assistant for Nivritha Polaboina.
@@ -16,8 +17,11 @@ Here is the complete verified knowledge base regarding Nivritha Polaboina:
 - High School / Secondary (Class X, CBSE): Amrita Vidyalayam (2011 - 2021) - 89.0%
 
 2. OFFICIAL PATENT:
-- Invention Title: "AI Virtual Professor"
-- Jurisdiction: Indian Patent Office
+- Official Title: "${PATENT.title}"
+- Application Number: ${PATENT.applicationNumber}
+- Publication Date: ${PATENT.publicationDate}
+- Jurisdiction: ${PATENT.office}
+- Official Search Portal: ${PATENT.searchUrl} (${PATENT.searchLabel})
 - Core Technology: An adaptive learning and automated teaching system powered by Generative AI and personalized neural feedback loops to dynamically tailor curriculum, pace, and conceptual explanations based on real-time student interaction telemetry.
 
 3. CONTACT & SOCIAL CHANNELS:
@@ -67,7 +71,7 @@ function getFallbackResponse(query: string): string {
     return `Connect with Nivritha on LinkedIn:\n\n• LinkedIn: https://www.linkedin.com/in/nivritha-pola-b8b4b52a0`;
   }
   if (lower.includes("patent") || lower.includes("professor") || lower.includes("research")) {
-    return `Nivritha has filed a patent for the 'AI Virtual Professor' with the Indian Patent Office. It is an adaptive teaching system leveraging Generative AI and personalized neural feedback loops to dynamically personalize education delivery.`;
+    return `Nivritha has a published patent with the ${PATENT.office}:\n\n• Title: ${PATENT.title}\n• Application Number: ${PATENT.applicationNumber}\n• Publication Date: ${PATENT.publicationDate}\n• ${PATENT.searchLabel}: ${PATENT.searchUrl}\n\nIt is an adaptive teaching system leveraging Generative AI and personalized neural feedback loops to dynamically personalize education delivery.`;
   }
   if (lower.includes("project") || lower.includes("sentinel") || lower.includes("collab") || lower.includes("work")) {
     return `Here are Nivritha's key engineered systems:\n\n1. Sentinel: Real-time fraud detection engine (Java 17, Spring Boot, React, MongoDB Atlas)\n2. Collab-Sphere: Low-latency digital collaborative whiteboard (WebSockets, Canvas API)\n3. AetherOps: Autonomous Multi-Cloud GPU orchestration with AI agents\n4. PrepMindAI: Multi-agent interview preparation platform\n5. FetalSenseAI: Deep learning diagnostic pipeline for fetal health\n\nExplore them all on GitHub: https://github.com/Nivritha03`;
@@ -79,7 +83,7 @@ function getFallbackResponse(query: string): string {
     return `You can reach Nivritha directly:\n\n• Email: nivritha.pola@gmail.com\n• GitHub: https://github.com/Nivritha03\n• LinkedIn: https://www.linkedin.com/in/nivritha-pola-b8b4b52a0\n• LeetCode: https://leetcode.com/u/Nivritha03/`;
   }
   if (lower.includes("achievement") || lower.includes("hackathon") || lower.includes("award")) {
-    return `Nivritha's top achievements include:\n\n• Patent Filed: AI Virtual Professor\n• 1st Place Winner: National-Level Qlik Cloud Hackathon (300+ competitors)\n• 2nd Place: Ideathon Innovation Challenge\n• Top 9 Finalist: Microsoft x Reskill & Adobe India GenAI Hackathon\n• Top 0.01% Selection: Graphs Camp (80,000+ applicants)\n• VP of Public Relations (MALAI) & ACM Student Chapter technical member`;
+    return `Nivritha's top achievements include:\n\n• Patent Filed: ${PATENT.title} (App No: ${PATENT.applicationNumber}, Published: ${PATENT.publicationDate}) — ${PATENT.searchUrl}\n• 1st Place Winner: National-Level Qlik Cloud Hackathon (300+ competitors)\n• 2nd Place: Ideathon Innovation Challenge\n• Top 9 Finalist: Microsoft x Reskill & Adobe India GenAI Hackathon\n• Top 0.01% Selection: Graphs Camp (80,000+ applicants)\n• VP of Public Relations (MALAI) & ACM Student Chapter technical member`;
   }
   return `Nivritha is an AI Systems Engineer with a published patent in adaptive education, expertise spanning Java Spring Boot, PyTorch, and Next.js, and winner of national hackathons.\n\n• GitHub: https://github.com/Nivritha03\n• LinkedIn: https://www.linkedin.com/in/nivritha-pola-b8b4b52a0\n• Email: nivritha.pola@gmail.com\n\nAsk me anything about her projects, skills, experience, or patents!`;
 }

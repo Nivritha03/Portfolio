@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Bot, ExternalLink, Cpu } from "lucide-react";
 import { usePortfolioTheme } from "@/context/ThemeContext";
 import { openEmailDraft } from "@/utils/email";
+import { PATENT } from "@/constants/patent";
 
 interface ChatMessage {
   id: string;
@@ -90,7 +91,7 @@ export function AIPortfolioAssistant() {
         {
           id: (Date.now() + 1).toString(),
           sender: "bot",
-          text: `Nivritha is an AI Systems Engineer with a published patent in adaptive education.\n\n• GitHub: https://github.com/Nivritha03\n• Email: nivritha.pola@gmail.com\n• LinkedIn: https://www.linkedin.com/in/nivritha-pola-b8b4b52a0`,
+          text: `Nivritha is an AI Systems Engineer with a published patent in adaptive education (${PATENT.title}, App No: ${PATENT.applicationNumber}, Published: ${PATENT.publicationDate}).\n\n• ${PATENT.searchLabel}: ${PATENT.searchUrl}\n• GitHub: https://github.com/Nivritha03\n• Email: nivritha.pola@gmail.com\n• LinkedIn: https://www.linkedin.com/in/nivritha-pola-b8b4b52a0`,
           timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         },
       ]);

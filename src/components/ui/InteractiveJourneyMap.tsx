@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Milestone, GraduationCap, Briefcase, Award, Lightbulb, CheckCircle2, Calendar, MapPin } from "lucide-react";
+import { Milestone, GraduationCap, Briefcase, Award, Lightbulb, CheckCircle2, Calendar, MapPin, ExternalLink } from "lucide-react";
 import { usePortfolioTheme } from "@/context/ThemeContext";
+import { PATENT } from "@/constants/patent";
 
 interface JourneyMilestone {
   year: string;
@@ -13,6 +14,8 @@ interface JourneyMilestone {
   location: string;
   description: string;
   tags: string[];
+  details?: { label: string; value: string }[];
+  link?: { label: string; url: string };
 }
 
 const MILESTONES: JourneyMilestone[] = [
@@ -47,10 +50,19 @@ const MILESTONES: JourneyMilestone[] = [
     year: "2024",
     category: "Innovation",
     title: "Patent Filed: AI Virtual Professor",
-    organization: "Indian Patent Office",
+    organization: PATENT.office,
     location: "India",
     description: "Designed and patented an intelligent multi-agent framework delivering personalized real-time curriculum adaptation and generative pedagogy.",
     tags: ["Patent Filed", "GenAI", "Multi-Agent", "EdTech Innovation"],
+    details: [
+      { label: "Application Number", value: PATENT.applicationNumber },
+      { label: "Official Title", value: PATENT.title },
+      { label: "Publication Date", value: PATENT.publicationDate },
+    ],
+    link: {
+      label: PATENT.searchLabel,
+      url: PATENT.searchUrl,
+    },
   },
   {
     year: "2025",
@@ -274,6 +286,29 @@ export function InteractiveJourneyMap() {
                 <p className="text-base text-gray-300 leading-relaxed mb-8">
                   {filtered[activeItem].description}
                 </p>
+
+                {filtered[activeItem].details && (
+                  <dl className="mb-6 space-y-1.5 rounded-xl bg-white/[0.03] border border-white/10 p-4 font-mono text-xs">
+                    {filtered[activeItem].details.map((detail) => (
+                      <div key={detail.label} className="flex flex-col sm:flex-row sm:gap-2">
+                        <dt className="text-gray-500 shrink-0">{detail.label}:</dt>
+                        <dd className="text-gray-200">{detail.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                {filtered[activeItem].link && (
+                  <a
+                    href={filtered[activeItem].link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-[#FFD700] hover:border-[#FFD700]/40 hover:bg-[#FFD700]/10 transition-all duration-300 hover:scale-105 active:scale-95 font-mono text-xs cursor-pointer"
+                  >
+                    <span>{filtered[activeItem].link.label}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
 
                 <div>
                   <h5 className="text-xs font-mono uppercase tracking-wider text-gray-500 mb-3">

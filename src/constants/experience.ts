@@ -1,3 +1,5 @@
+import { PATENT } from "@/constants/patent";
+
 export const EXPERIENCE = [
   {
     id: 1,
@@ -75,8 +77,10 @@ export const ACHIEVEMENTS = [
     id: "patent",
     category: "Patent",
     title: "Patent Filed – AI Virtual Professor",
-    organization: "Indian Patent Office",
-    description: "AI-powered adaptive teaching and personalized learning system leveraging multi-agent feedback loops."
+    organization: PATENT.office,
+    description: `${PATENT.title}. Application No: ${PATENT.applicationNumber} | Publication Date: ${PATENT.publicationDate}.`,
+    url: PATENT.searchUrl,
+    linkLabel: PATENT.searchLabel
   },
   {
     id: "hackathon-winner",
